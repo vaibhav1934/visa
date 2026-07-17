@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/common/Header.astro';
+import Footer from '../components/common/Footer.astro';
+import ServicesHero from '../components/services/ServicesHero.astro';
+import ServiceGrid from '../components/services/ServiceGrid.astro';
+import PromiseSection from '../components/services/PromiseSection.astro';
+---
+
+<Layout 
+	title="Visa & Immigration Consulting Services | TrueGate Visa"
+	description="Explore our specialized visa and immigration consultancy services: comprehensive profile assessment, document verification, spousal visas, apostille processing, and refusal audit filings."
+	keywords="visa consulting services, profile assessment, immigration document drafting, spousal visas, certificate apostille, refusal visa analysis, visa check, TrueGate Visa"
+>
+  <Header />
+
+  <main>
+    <ServicesHero />
+    <ServiceGrid />
+    <PromiseSection />
+  </main>
+
+  <Footer />
+</Layout>

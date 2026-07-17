@@ -1,0 +1,34 @@
+---
+const heroImages = [
+  "https://images.unsplash.com/photo-1469854523086-cc02fe5d8800?q=80&w=2000&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?q=80&w=2000&auto=format&fit=crop",
+  "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2000&auto=format&fit=crop"
+];
+---
+<section class="relative section-pad min-h-[420px] overflow-hidden text-white">
+  <!-- Background Image Carousel -->
+  <div class="absolute inset-0 z-0" data-auto-carousel data-interval="5000">
+    {heroImages.map((image, index) => (
+      <img 
+        src={image}
+        alt={`Destinations ${index + 1}`}
+        width={1920}
+        height={1080}
+        class={`absolute inset-0 h-full w-full object-cover transition-opacity duration-1000 ${index === 0 ? 'opacity-100' : 'opacity-0'}`}
+        data-carousel-slide
+        loading={index === 0 ? "eager" : "lazy"}
+      />
+    ))}
+    <div class="absolute inset-0 bg-gradient-to-t from-primary/90 via-primary/20 to-transparent"></div>
+  </div>
+
+  <div class="container relative z-10 mx-auto px-4 text-center space-y-6 max-w-4xl">
+    <span class="inline-block py-2 px-4 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-sm font-semibold tracking-widest uppercase">
+      Global Reach
+    </span>
+    <h1 class="hero-headline drop-shadow-2xl">Immigration & Visa Destinations</h1>
+    <p class="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto leading-relaxed drop-shadow-lg">
+      Navigate your visa path with confidence. Comprehensive filing and documentation support for major international and skilled immigration hubs.
+    </p>
+  </div>
+</section>

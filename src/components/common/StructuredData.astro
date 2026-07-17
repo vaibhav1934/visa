@@ -1,0 +1,79 @@
+---
+const siteUrl = 'https://truegatevisa.com';
+const businessName = 'TrueGate Visa';
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": `${siteUrl}/#organization`,
+      "name": businessName,
+      "url": siteUrl,
+      "logo": {
+        "@type": "ImageObject",
+        "url": `${siteUrl}/logo.svg`
+      },
+      "image": `${siteUrl}/assets/images/brand-og-image.jpeg`,
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+91-9720409020",
+        "contactType": "customer service",
+        "areaServed": "IN",
+        "availableLanguage": ["en", "hi"]
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ernakulam",
+        "addressRegion": "Kerala",
+        "addressCountry": "IN"
+      },
+      "sameAs": [
+        "https://wa.me/919720409020"
+      ]
+    },
+    {
+      "@type": ["ProfessionalService", "LocalBusiness"],
+      "@id": `${siteUrl}/#visaconsultancy`,
+      "name": businessName,
+      "description": "Premium visa consultancy and document verification support in Ernakulam, Kerala",
+      "url": siteUrl,
+      "email": "info@truegatevisa.com",
+      "telephone": "+91-9720409020",
+      "priceRange": "$$",
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Ernakulam",
+        "addressRegion": "Kerala",
+        "postalCode": "682011",
+        "addressCountry": "IN"
+      },
+      "areaServed": {
+        "@type": "Country",
+        "name": "India"
+      },
+      "hasMap": "https://maps.app.goo.gl/6VkcPLYxnHj9q2W9A",
+      "sameAs": [
+        "https://wa.me/919720409020"
+      ],
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": "9.9727016",
+        "longitude": "76.2853647"
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${siteUrl}/#website`,
+      "url": siteUrl,
+      "name": businessName,
+      "description": "Professional visa consultancy and immigration file support",
+      "publisher": {
+        "@id": `${siteUrl}/#organization`
+      }
+    }
+  ]
+};
+---
+
+<script is:inline type="application/ld+json" set:html={JSON.stringify(structuredData)} />

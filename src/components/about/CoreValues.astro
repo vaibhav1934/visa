@@ -1,0 +1,59 @@
+---
+import { Shield, FileCheck, TrendingUp, Users, Globe, Heart } from 'lucide-react';
+
+const values = [
+  {
+    icon: Shield,
+    title: "Data Security & Privacy",
+    desc: "Your personal credentials, academic files, and financial records are protected with secure storage and strict access controls."
+  },
+  {
+    icon: FileCheck,
+    title: "Meticulous Verification",
+    desc: "Multi-layered compliance audit of financial papers, tax filings, and cover letters before consular submission."
+  },
+  {
+    icon: TrendingUp,
+    title: "Transparency & Trust",
+    desc: "No false claims. We analyze your immigration profile objectively, explaining approval probabilities and risks up front."
+  },
+  {
+    icon: Users,
+    title: "Tailored Application Guidance",
+    desc: "Every applicant receives a dedicated counselor who builds customized itineraries and organizes mock interview training."
+  },
+  {
+    icon: Globe,
+    title: "Global Reach & Compliance",
+    desc: "Deep knowledge of Schengen, UK, US, Canada, Australia, and Gulf consular rules and electronic filing systems."
+  },
+  {
+    icon: Heart,
+    title: "End-to-End Assistance",
+    desc: "From initial consular booking and visa fee transaction routing to passport collection and pre-departure briefs."
+  }
+];
+---
+
+<section class="py-20 bg-gradient-to-b from-slate-50 to-white">
+  <div class="container mx-auto px-4">
+    <div class="text-center mb-12">
+      <h2 class="text-4xl font-heading font-bold text-primary mb-4">Why Choose TrueGate Visa</h2>
+      <p class="text-slate-600 max-w-2xl mx-auto">
+        We combine expertise, transparency, and dedication to make your travel journey effortless.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      {values.map(value => (
+        <div class="p-6 bg-white rounded-xl border border-slate-100 shadow-sm hover:shadow-lg transition-shadow duration-300">
+          <div class="w-14 h-14 rounded-xl bg-primary/5 text-primary flex items-center justify-center mb-4">
+            <value.icon size={28} />
+          </div>
+          <h3 class="text-xl font-bold text-primary mb-2">{value.title}</h3>
+          <p class="text-slate-600 text-sm leading-relaxed">{value.desc}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

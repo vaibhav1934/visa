@@ -1,0 +1,338 @@
+---
+import { FileText, ArrowRight } from 'lucide-react';
+
+const destinations = [
+  { code: 'schengen', name: 'Schengen Area (Europe)' },
+  { code: 'canada', name: 'Canada' },
+  { code: 'uk', name: 'United Kingdom' },
+  { code: 'usa', name: 'United States' },
+  { code: 'australia', name: 'Australia' },
+  { code: 'other', name: 'Other (Specify Country)' }
+];
+
+const visaTypes = [
+  { code: 'visitor', name: 'Visitor Visa' },
+  { code: 'tourist', name: 'Tourist Visa' },
+  { code: 'business', name: 'Business Visa' }
+];
+---
+
+<section id="eligibility-checker" class="section-pad relative overflow-hidden bg-slate-900 text-white">
+  <!-- Glowing decorative blobs -->
+  <div class="absolute -top-40 -left-40 h-96 w-96 rounded-full bg-primary/20 blur-3xl"></div>
+  <div class="absolute -bottom-40 -right-40 h-96 w-96 rounded-full bg-accent/15 blur-3xl"></div>
+
+  <div class="container relative z-10 mx-auto px-4">
+    <div class="mb-14 text-center">
+      <span class="inline-flex items-center rounded-full border border-white/20 bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-light backdrop-blur">
+        Interactive Eligibility Tool
+      </span>
+      <h2 class="mt-4 font-heading text-3xl font-black leading-tight text-white md:text-5xl">
+        Check Your Visa Eligibility Instantly
+      </h2>
+      <p class="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-slate-300 md:text-lg">
+        Select your desired country and visa category below. Our database will render the key criteria checklist immediately.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12">
+      <!-- Selector controls (Left side) -->
+      <div class="reveal-left lg:col-span-5 flex flex-col justify-between rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur-md md:p-8">
+        <div>
+          <h3 class="font-heading text-xl font-bold text-white mb-6">Select Assessment Profile</h3>
+          
+          <div class="space-y-6">
+            <div>
+              <label for="checker-destination" class="block text-sm font-semibold text-slate-300 mb-2">Destination Country</label>
+              <select id="checker-destination" class="w-full rounded-xl border border-white/20 bg-slate-800/90 px-4 py-3.5 text-base text-white focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+                {destinations.map((dest) => (
+                  <option value={dest.code}>{dest.name}</option>
+                ))}
+              </select>
+            </div>
+
+            <!-- Other country input (hidden by default) -->
+            <div id="other-country-container" class="hidden mt-4 transition-all duration-300">
+              <label for="checker-other-country" class="block text-sm font-semibold text-slate-300 mb-2">Specify Destination Country</label>
+              <input 
+                type="text" 
+                id="checker-other-country" 
+                placeholder="e.g. New Zealand, UAE, Singapore" 
+                class="w-full rounded-xl border border-white/20 bg-slate-800/90 px-4 py-3.5 text-base text-white placeholder-slate-400 focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent"
+              />
+            </div>
+
+            <div>
+              <label for="checker-visatype" class="block text-sm font-semibold text-slate-300 mb-2">Visa Class</label>
+              <select id="checker-visatype" class="w-full rounded-xl border border-white/20 bg-slate-800/90 px-4 py-3.5 text-base text-white focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent">
+                {visaTypes.map((type) => (
+                  <option value={type.code}>{type.name}</option>
+                ))}
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-10 border-t border-white/10 pt-6">
+          <p class="text-sm text-slate-300 leading-relaxed">
+            Need an official, detailed analysis? Get a free phone evaluation with our senior filing counselors.
+          </p>
+          <a
+            id="eligibility-whatsapp-btn"
+            href="https://wa.me/919720409020?text=Hi%20TrueGate%20Visa,%20I%20would%20like%20to%20do%20a%20detailed%20visa%20eligibility%20assessment."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary mt-6 inline-flex w-full items-center justify-center gap-2"
+          >
+            <span>Request Free Evaluation</span>
+            <ArrowRight size={18} />
+          </a>
+        </div>
+      </div>
+
+      <!-- Checklist render (Right side) -->
+      <div class="reveal-right lg:col-span-7 rounded-3xl border border-white/15 bg-slate-950 p-6 md:p-8 relative min-h-[380px]">
+        <div class="flex items-center gap-3 border-b border-white/10 pb-5">
+          <FileText className="text-accent" size={24} />
+          <div>
+            <h4 class="font-heading text-lg font-bold text-white" id="checklist-title">Schengen Area — Student Visa</h4>
+            <p class="text-xs text-slate-400">Core parameters & required documentation checklist</p>
+          </div>
+        </div>
+
+        <!-- Render list -->
+        <div class="mt-6 space-y-5" id="checklist-items">
+          <!-- Dynamic items populated via JS -->
+        </div>
+
+        <!-- Warning disclaimer -->
+        <div class="mt-8 rounded-xl bg-white/5 border border-white/10 p-4 text-xs text-slate-400 leading-relaxed">
+          <strong>Note:</strong> Consular requirements vary depending on applicant profile, background, and financial stability. TrueGate Visa offers meticulous file preparation to ensure all consular checklists are strictly met.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  const checklists = {
+    schengen: {
+      visitor: [
+        'Official Formal Obligation Letter (e.g. Verpflichtungserklärung in Germany) or host invitation',
+        'Proof of relationship with the host (certificates, correspondence, or family book)',
+        'Host\'s residency status proof (passport, residence permit, or registration certificate)',
+        'Schengen Travel Health Insurance (€30,000 minimum cover, including repatriation)',
+        'Applicant\'s financial capacity proof (bank statements & ITR) and employment NOC'
+      ],
+      tourist: [
+        'Schengen Travel Health Insurance (€30,000 minimum cover, including repatriation)',
+        'Fully booked day-by-day travel itinerary with accommodation vouchers',
+        'Bank Statement (past 6 months showing strong transactions & balance)',
+        'Income Tax Returns (ITR-V) for the last 3 assessment years',
+        'No Objection Certificate (NOC) from employer or school enrollment proof'
+      ],
+      business: [
+        'Official Invitation Letter from the host organization in the Schengen Area',
+        'Cover Letter from applicant\'s employer detailing employment status and purpose of business trip',
+        'Proof of company registration/incorporation of the applicant\'s home employer',
+        'Conference registration, exhibition passes, or trade fair entry proof (if applicable)',
+        'Travel health insurance covering business activities and proof of company funding sponsorship'
+      ]
+    },
+    canada: {
+      visitor: [
+        'Letter of Invitation from the Canadian citizen or permanent resident host',
+        'Proof of host\'s status in Canada (PR card, citizenship certificate, or passport)',
+        'Host\'s financial documents (Notice of Assessment, bank statements, or pay stubs)',
+        'Proof of relationship with host and purpose of family/friend visit',
+        'Ties to home country proof (Property documentation, employment contract, family bonds)'
+      ],
+      tourist: [
+        'Recent bank statements showing sufficient funds for stay (past 6 months)',
+        'Ties to home country proof (Property documentation, employment contract, family bonds)',
+        'Custom purpose-of-travel explanation letter and detailed schedule',
+        'Travel history documents and identity proofs',
+        'Employment letter & salary slips (last 3 months)'
+      ],
+      business: [
+        'Official invitation letter from the Canadian business host outlining meeting details',
+        'Support letter from Indian employer confirming employment, role, and business trip approval',
+        'Registration or business certificate of home Indian company',
+        'Proof of event, conference, or trade show registration in Canada',
+        'Detailed schedule of business activities and funding proof'
+      ]
+    },
+    uk: {
+      visitor: [
+        'Letter of invitation from sponsor residing in the UK',
+        'Sponsor\'s UK status documents (passport, biometric residence permit, or visa)',
+        'Sponsor\'s financial support documents (bank statements, pay slips, or tax forms)',
+        'Proof of family relationship or close friendship bonds with the sponsor',
+        'Applicant\'s bank statements showing source of savings and regular income (last 6 months)'
+      ],
+      tourist: [
+        'Bank statements showing source of savings and regular income (last 6 months)',
+        'Letter from employer detailing role, salary, and authorized leave approval',
+        'Accommodation details or hotel reservations for the travel duration',
+        'A comprehensive itinerary showing intended dates and destinations',
+        'Tax filing files showing regular income declaration'
+      ],
+      business: [
+        'Official invitation letter from the UK host company detailing business activities',
+        'Support letter from home company outlining role, salary, and purpose of visit',
+        'Indian company incorporation/registration certificate',
+        'Evidence of business links or ongoing trade relations (emails, contracts, POs)',
+        'Proof of funding for travel and accommodation expenses (company sponsored or personal)'
+      ]
+    },
+    usa: {
+      visitor: [
+        'Form DS-160 submission confirmation page',
+        'Interview Appointment Confirmation Letter',
+        'Letter of invitation from US host explaining purpose and accommodation',
+        'US host\'s status proof (Green Card, citizenship certificate, or valid visa/I-94)',
+        'Documented evidence of strong social, economic, and family ties to India'
+      ],
+      tourist: [
+        'Form DS-160 submission confirmation page',
+        'Interview Appointment Confirmation Letter',
+        'Valid bank balance and income statements showing financial capability',
+        'Documented evidence of strong social, economic, and family ties to India',
+        'Cover letter outlining the visitor itinerary and tourist plans'
+      ],
+      business: [
+        'Form DS-160 submission confirmation page and visa interview schedule',
+        'Official business invitation letter from the US company stating meetings/training details',
+        'Letter from Indian employer stating role, salary, and approval of the US business trip',
+        'Proof of Indian company registration and tax records',
+        'Verification of conference registration, seminar entry, or business meetings schedule'
+      ]
+    },
+    australia: {
+      visitor: [
+        'Letter of invitation from the host or family member in Australia',
+        'Host\'s Australian passport, citizenship certificate, or permanent residency proof',
+        'Sponsorship declaration or host\'s financial capacity proof (if sponsoring)',
+        'Proof of relationship with the Australian host (certificates, correspondence)',
+        'Bank balance certificate and transaction sheets for past 6 months'
+      ],
+      tourist: [
+        'Bank balance certificate and transaction sheets for past 6 months',
+        'Detailed itinerary of sights, activities, and internal travel tickets',
+        'Employment status card, salary slip files, and tax records',
+        'Filing proof for leave of absence from office or college',
+        'Passport identity pages and notarized ID credentials'
+      ],
+      business: [
+        'Invitation letter from the Australian host organisation outlining business reasons',
+        'Dispatch letter from home company confirming employment and business trip agenda',
+        'Indian company registration proof and financial statements',
+        'Conference, workshop, or trade show registration receipt',
+        'Evidence of applicant\'s business credentials (contracts, CV, qualifications)'
+      ]
+    },
+    other: {
+      visitor: [
+        'Letter of invitation from the host residing in the destination country',
+        'Host\'s legal status documents (passport, residence card, or visa)',
+        'Proof of relationship and invitation details',
+        'Proof of financial sufficiency (recent bank statements & tax filings)',
+        'Valid passport with sufficient travel validity and NOC'
+      ],
+      tourist: [
+        'Proof of financial sufficiency (recent bank statements & tax filings)',
+        'Detailed travel itinerary and hotel/flight reservations',
+        'Proof of employment or business ownership in home country',
+        'Purpose of travel cover letter',
+        'No Objection Certificate (NOC) from employer or school'
+      ],
+      business: [
+        'Invitation letter from the business host outlining meeting details',
+        'Cover letter from employer stating role, salary, and trip purpose',
+        'Home company registration details and tax files',
+        'Event, trade fair, or conference registration ticket',
+        'Proof of financial support and valid passport'
+      ]
+    }
+  };
+
+  const initEligibilityChecker = () => {
+    const destSelect = document.getElementById('checker-destination');
+    const typeSelect = document.getElementById('checker-visatype');
+    const titleText = document.getElementById('checklist-title');
+    const listItems = document.getElementById('checklist-items');
+    const waBtn = document.getElementById('eligibility-whatsapp-btn');
+    const otherCountryContainer = document.getElementById('other-country-container');
+    const otherCountryInput = document.getElementById('checker-other-country');
+
+    if (!destSelect || !typeSelect || !titleText || !listItems) return;
+
+    function updateChecklist() {
+      const dest = destSelect.value;
+      const type = typeSelect.value;
+      const isOther = dest === 'other';
+
+      // Show/hide other country box
+      if (otherCountryContainer) {
+        if (isOther) {
+          otherCountryContainer.classList.remove('hidden');
+        } else {
+          otherCountryContainer.classList.add('hidden');
+        }
+      }
+
+      // Determine display destination name
+      let destName = '';
+      if (isOther) {
+        const customName = otherCountryInput ? otherCountryInput.value.trim() : '';
+        destName = customName || 'Specified Country';
+      } else {
+        destName = destSelect.options[destSelect.selectedIndex].text;
+      }
+
+      const typeName = typeSelect.options[typeSelect.selectedIndex].text;
+      titleText.textContent = `${destName} — ${typeName}`;
+
+      // Update WhatsApp URL query text
+      if (waBtn) {
+        const textMessage = `Hi TrueGate Visa, I checked the eligibility checker for ${destName} (${typeName}) and would like to get a free detailed assessment for my profile.`;
+        const text = encodeURIComponent(textMessage);
+        waBtn.setAttribute('href', `https://wa.me/919720409020?text=${text}`);
+      }
+
+      // Populate Items
+      const list = checklists[dest]?.[type] || [];
+      listItems.innerHTML = '';
+
+      if (list.length === 0) {
+        listItems.innerHTML = '<p class="text-slate-400 text-sm">No checklist matches this configuration. Contact our specialists for custom assistance.</p>';
+        return;
+      }
+
+      list.forEach((item) => {
+        const li = document.createElement('div');
+        li.className = 'flex items-start gap-3.5 rounded-xl border border-white/5 bg-white/5 p-4 transition-all duration-300 hover:bg-white/10 hover:border-white/10';
+        li.innerHTML = `
+          <div class="mt-0.5 grid h-5 w-5 place-items-center rounded-md bg-accent/20 text-accent flex-shrink-0">
+            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <span class="text-sm font-medium text-slate-200 leading-relaxed">${item}</span>
+        `;
+        listItems.appendChild(li);
+      });
+    }
+
+    // Event listeners
+    destSelect.addEventListener('change', updateChecklist);
+    typeSelect.addEventListener('change', updateChecklist);
+    if (otherCountryInput) {
+      otherCountryInput.addEventListener('input', updateChecklist);
+    }
+
+    // Run first layout
+    updateChecklist();
+  };
+
+  document.addEventListener('DOMContentLoaded', initEligibilityChecker);
+  document.addEventListener('astro:page-load', initEligibilityChecker);
+</script>
